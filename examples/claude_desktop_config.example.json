@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "docmost": {
+      "command": "/usr/bin/node",
+      "args": [
+        "/home/YOUR_USER/.local/share/docmost-mcp/build/index.js"
+      ],
+      "env": {
+        "DOCMOST_API_URL": "https://YOUR_DOCMOST_URL/api",
+        "DOCMOST_EMAIL": "YOUR_EMAIL",
+        "DOCMOST_PASSWORD": "YOUR_PASSWORD"
+      }
+    }
+  }
+}
