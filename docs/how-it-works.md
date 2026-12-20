@@ -34,9 +34,13 @@ A chat cannot use the tools when:
 
 A quick check in a new chat: *"Are you connected to my computer? List my Docmost spaces."*
 
+## Server mode
+
+The server can also run as a container next to Docmost; your computer then only runs a small bridge with a token. The chain stays the same, the bridge just sits between the app and the server. See [server-mode.md](server-mode.md).
+
 ## Why not a remote MCP connector?
 
-You could run the MCP server as a container next to Docmost and add it as a custom connector in Claude. Then it works without your PC – but the connector has to be reachable **from the internet**, because Claude's servers call it. That means a public URL, authentication in front of it, and your wiki behind it. For a private wiki the local setup is the safer default.
+You could add that container as a custom connector in Claude. Then it works without your PC – but the connector has to be reachable **from the internet**, because Claude's servers call it. That means a public URL, authentication in front of it, and your wiki behind it. It also could not upload files from your computer. For a private wiki the local setup or the server mode with a bridge is the safer default.
 
 ## Why this server
 
@@ -44,4 +48,5 @@ You could run the MCP server as a container next to Docmost and add it as a cust
 | --- | --- |
 | Docmost built-in AI / official MCP | Enterprise edition only |
 | `@wisflux/docmost-local-mcp` | did not work on Linux in my test (see [lessons learned](lessons-learned.md)) |
-| `MrMartiniMo/docmost-mcp` | works: plain Node, login via environment variables, no extra window |
+| `MrMartiniMo/docmost-mcp` | works: plain Node, login via environment variables, no extra window – but no file uploads and not maintained since early 2026 |
+| `K4dol/docmost-mcp` (fork) | used here: adds uploads, server mode with bridge, keeps files on updates |

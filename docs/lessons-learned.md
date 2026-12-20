@@ -35,3 +35,8 @@ Plain Node/TypeScript, login with e-mail and password from environment variables
 | `--allow-scripts` in a project folder | Only allowed for global installs. |
 | A new chat "has no access" | It was not linked to the computer, or Docmost was not mentioned. |
 | `main.log` | The fastest check: `+0 local-mcp` means the config was not loaded. |
+
+## 5. Uploading files through the chat is too slow
+
+The first server mode used [mcp-remote](https://www.npmjs.com/package/mcp-remote) and let the AI send files as Base64. An upload of a normal photo "took forever": the AI has to write out every character (about 1.3 million for 1 MB), and for images pasted into the chat it does not even have the file bytes. The fix is the bridge: it runs on the computer, reads the file from disk and sends it to the server directly. Images pasted into a chat still cannot be uploaded by any MCP server.
+

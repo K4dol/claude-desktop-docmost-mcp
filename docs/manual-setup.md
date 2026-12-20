@@ -13,7 +13,7 @@ Replace the placeholders:
 ## 1. Build the MCP server
 
 ```bash
-git clone https://github.com/MrMartiniMo/docmost-mcp.git ~/.local/share/docmost-mcp
+git clone https://github.com/K4dol/docmost-mcp.git ~/.local/share/docmost-mcp
 cd ~/.local/share/docmost-mcp
 npm install
 npm run build

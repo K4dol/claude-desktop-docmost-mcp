@@ -1,6 +1,6 @@
 # Kurzanleitung auf Deutsch
 
-Mit diesem Repo bekommt Claude Lese- und Schreibzugriff auf dein selbst gehostetes **Docmost**-Wiki, auch mit der kostenlosen Version. Dafür nutzt es den MCP-Server [MrMartiniMo/docmost-mcp](https://github.com/MrMartiniMo/docmost-mcp) in der **Claude-Desktop-App unter Linux**.
+Mit diesem Repo bekommt Claude Lese- und Schreibzugriff auf dein selbst gehostetes **Docmost**-Wiki, auch mit der kostenlosen Version. Dafür nutzt es den MCP-Server [K4dol/docmost-mcp](https://github.com/K4dol/docmost-mcp) in der **Claude-Desktop-App unter Linux**. Das ist ein Fork von [MrMartiniMo/docmost-mcp](https://github.com/MrMartiniMo/docmost-mcp) mit Datei-Uploads und Server-Modus.
 
 ## Voraussetzungen
 
@@ -31,13 +31,27 @@ Danach in einem neuen Chat: „Zeig meine Docmost-Spaces.“
 
 Wenn du **fish** verwendest, starte die Skripte mit `bash …`. Bash-Befehle direkt in fish einzufügen, funktioniert nicht.
 
+## Server-Modus (Docker neben Docmost)
+
+Läuft Docmost in Docker auf einem Heimserver, kann der MCP-Server als Container daneben laufen. Das Docmost-Passwort liegt dann nur auf dem Server, dein PC bekommt nur eine kleine Brücke und einen Token. Einrichtung: [docs/server-mode.md](../server-mode.md), kurz:
+
+```bash
+bash scripts/install.sh
+bash scripts/configure-claude.sh --bridge   # fragt nach http://DEIN_SERVER:3100/mcp und dem Token
+```
+
+## Dateien hochladen
+
+Sag Claude den Pfad, z. B. „Lade ~/Bilder/rack.png auf die Docmost-Seite Server hoch.“ Bilder erscheinen als Bild, andere Dateien als Datei-Karte am Ende der Seite. Bilder, die du direkt in den Chat einfügst, kann Claude nicht hochladen. Speichere sie vorher als Datei.
+
 ## Wichtig
 
 - Die Config-Datei **nicht ersetzen**, nur ergänzen. Das Skript macht das mit `jq` und legt vorher eine Sicherung an.
-- Das Passwort steht im Klartext in der Config. Am besten legst du in Docmost einen eigenen Benutzer für Claude an.
+- Im lokalen Modus steht das Passwort im Klartext in der Config. Am besten legst du in Docmost einen eigenen Benutzer für Claude an. Im Server-Modus steht dort nur der Token.
 - In Chats „Docmost“ ausdrücklich nennen. Die Werkzeuge werden erst bei Bedarf geladen.
 - Der Chat muss mit deinem PC verbunden sein, und der PC muss laufen. Dann geht es auch vom Handy aus.
-- Spaces kann der Server nicht anlegen, nur Seiten. Tabellen besser als Listen schreiben.
+- Spaces kann der Server nicht anlegen, nur Seiten.
+- Ein Update ersetzt die ganze Seite. Dateien und Bilder bleiben erhalten, Tabellen, Hinweisboxen und Diagramme noch nicht. Tabellen besser als Listen schreiben.
 
 ## Wenn es nicht geht
 

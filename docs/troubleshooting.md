@@ -73,7 +73,7 @@ Newer npm versions block install scripts by default. For a package that really n
 npm install -g --allow-scripts=PACKAGE_NAME PACKAGE_NAME
 ```
 
-`MrMartiniMo/docmost-mcp` builds with plain `npm install` + `npm run build`.
+`docmost-mcp` builds with plain `npm install` + `npm run build`.
 
 ## Shell problems
 

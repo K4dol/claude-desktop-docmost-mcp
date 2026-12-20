@@ -1,0 +1,22 @@
+# Docmost MCP server in HTTP mode, next to an existing Docmost.
+#   1. cp .env.example .env   and fill it in (see docs/server-mode.md)
+#   2. docker compose up -d --build
+# Update to the latest version: docker compose build --pull && docker compose up -d
+name: docmost-mcp
+services:
+  docmost-mcp:
+    # built straight from GitHub, no clone needed
+    build: https://github.com/K4dol/docmost-mcp.git#main
+    image: docmost-mcp:local
+    container_name: docmost-mcp
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3100:3100"
+    networks: [docmost]
+
+networks:
+  docmost:
+    # the Docker network of your Docmost stack
+    external: true
+    name: ${DOCMOST_NETWORK:?set DOCMOST_NETWORK in .env}

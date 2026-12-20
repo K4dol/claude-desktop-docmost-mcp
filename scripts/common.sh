@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # Shared settings for all scripts. Override any value with an environment variable.
 
-MCP_REPO_URL="${MCP_REPO_URL:-https://github.com/MrMartiniMo/docmost-mcp.git}"
+MCP_REPO_URL="${MCP_REPO_URL:-https://github.com/K4dol/docmost-mcp.git}"
 MCP_DIR="${MCP_DIR:-$HOME/.local/share/docmost-mcp}"
 MCP_NAME="${MCP_NAME:-docmost}"
 

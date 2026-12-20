@@ -18,7 +18,7 @@ if [ -f "$CLAUDE_CONFIG" ] && jq -e --arg n "$MCP_NAME" '.mcpServers[$n]' "$CLAU
   chmod 600 "$tmp"
   mv "$tmp" "$CLAUDE_CONFIG"
   ok "entry \"$MCP_NAME\" removed (backup: $backup)"
-  warn "the backup still contains your Docmost password – delete it when you no longer need it"
+  warn "the backup still contains your Docmost password or token – delete it when you no longer need it"
 else
   info "no \"$MCP_NAME\" entry in $CLAUDE_CONFIG"
 fi
