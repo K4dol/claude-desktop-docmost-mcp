@@ -51,7 +51,8 @@ Sag Claude den Pfad, z. B. „Lade ~/Bilder/rack.png auf die Docmost-Seite Serve
 - In Chats „Docmost“ ausdrücklich nennen. Die Werkzeuge werden erst bei Bedarf geladen.
 - Der Chat muss mit deinem PC verbunden sein, und der PC muss laufen. Dann geht es auch vom Handy aus.
 - Spaces kann der Server nicht anlegen, nur Seiten.
-- Ein Update ersetzt die ganze Seite. Dateien und Bilder bleiben erhalten, Tabellen, Hinweisboxen und Diagramme noch nicht. Tabellen besser als Listen schreiben.
+- Bei einem Update schreibt der Server nur die Blöcke, die sich geändert haben. Tabellen, Hinweisboxen, aufklappbare Abschnitte, Formeln, Diagramme, Dateien und Kommentare im Rest der Seite bleiben unverändert.
+- Diagramme, Spalten und Erwähnungen erscheinen für Claude als Platzhalter (`data-docmost-node`). Claude kann sie behalten, verschieben oder löschen, aber den Text darin nicht ändern.
 
 ## Wenn es nicht geht
 

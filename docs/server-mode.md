@@ -94,7 +94,7 @@ Try it in a new chat: *"Upload ~/Pictures/test.png to the Docmost page 'Test'."*
 ## Limits
 
 - Images pasted into a chat cannot be uploaded – the AI only sees them. Save the image as a file and give the AI its path.
-- `update_page` replaces the whole page; tables and some special blocks do not survive it yet. See the [server README](https://github.com/K4dol/docmost-mcp#known-limitations).
+- Elements without a Markdown form (diagrams, columns, mentions, …) appear as placeholders: they can be kept, moved or deleted, but their inner text cannot be edited. See the [server README](https://github.com/K4dol/docmost-mcp#known-limitations).
 
 ## Troubleshooting
 

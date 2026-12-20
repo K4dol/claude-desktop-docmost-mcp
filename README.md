@@ -95,7 +95,7 @@ If you prefer to do it yourself, see [docs/manual-setup.md](docs/manual-setup.md
 - **Mention Docmost in your prompt** ("…in Docmost, space *Projects*…"). Local MCP tools are loaded on demand; a vague prompt may not trigger them.
 - **Use a dedicated Docmost user** for Claude (e.g. "Claude"). You see in the page history which edits came from the AI, and you can limit its spaces.
 - **Files and screenshots**: give Claude the path, e.g. *"Upload ~/Pictures/rack.png to the Docmost page 'Server'."* Images appear as images, other files as file cards at the end of the page. Images pasted into the chat cannot be uploaded – save them as a file first.
-- **Updates replace the whole page.** Ask Claude to read the page first and send the full content back. Files and images survive that; **tables, callouts and diagrams do not yet** – avoid updates on such pages or use lists.
+- **Updates**: ask Claude to read the page first and send the full content back with its changes. Only the blocks that changed are written; tables, callouts, toggles, math, diagrams, files and comments on the rest of the page stay as they are. Elements shown as `data-docmost-node` placeholders (diagrams, columns, mentions, …) can be kept, moved or deleted, but their inner text cannot be edited.
 - **Spaces** cannot be created through this server; create them in the Docmost UI.
 
 ## Troubleshooting
